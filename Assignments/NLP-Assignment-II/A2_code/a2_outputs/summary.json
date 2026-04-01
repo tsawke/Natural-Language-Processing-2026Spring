@@ -1,0 +1,256 @@
+[
+  {
+    "name": "set1",
+    "emb_size": 100,
+    "k": 5,
+    "window_size": 3,
+    "epochs": 3,
+    "lr": 0.025,
+    "batch_size": 4096,
+    "num_pairs": 865894,
+    "log_interval": 50,
+    "epoch_avg_loss": [
+      2.828911592594222,
+      2.4966538095282496,
+      2.3451694020147897
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "step": 50,
+        "global_step": 50,
+        "loss": 3.2020654773712156
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "global_step": 100,
+        "loss": 2.7711802911758423
+      },
+      {
+        "epoch": 1,
+        "step": 150,
+        "global_step": 150,
+        "loss": 2.700730490684509
+      },
+      {
+        "epoch": 1,
+        "step": 200,
+        "global_step": 200,
+        "loss": 2.677384366989136
+      },
+      {
+        "epoch": 1,
+        "step": 212,
+        "global_step": 212,
+        "loss": 2.6722687777397787
+      },
+      {
+        "epoch": 2,
+        "step": 50,
+        "global_step": 262,
+        "loss": 2.4661837005615235
+      },
+      {
+        "epoch": 2,
+        "step": 100,
+        "global_step": 312,
+        "loss": 2.486484503746033
+      },
+      {
+        "epoch": 2,
+        "step": 150,
+        "global_step": 362,
+        "loss": 2.505615997314453
+      },
+      {
+        "epoch": 2,
+        "step": 200,
+        "global_step": 412,
+        "loss": 2.523056845664978
+      },
+      {
+        "epoch": 2,
+        "step": 212,
+        "global_step": 424,
+        "loss": 2.519786423593587
+      },
+      {
+        "epoch": 3,
+        "step": 50,
+        "global_step": 474,
+        "loss": 2.286716651916504
+      },
+      {
+        "epoch": 3,
+        "step": 100,
+        "global_step": 524,
+        "loss": 2.329404468536377
+      },
+      {
+        "epoch": 3,
+        "step": 150,
+        "global_step": 574,
+        "loss": 2.3655162811279298
+      },
+      {
+        "epoch": 3,
+        "step": 200,
+        "global_step": 624,
+        "loss": 2.3880055856704714
+      },
+      {
+        "epoch": 3,
+        "step": 212,
+        "global_step": 636,
+        "loss": 2.3935672762909963
+      }
+    ],
+    "embedding_file": "a2_outputs\\set1_embeddings.txt",
+    "eval": {
+      "topn": 5,
+      "total": 2594,
+      "covered": 2594,
+      "correct": 19,
+      "coverage": 1.0,
+      "overall_accuracy": 0.007324595219737857,
+      "covered_accuracy": 0.007324595219737857
+    }
+  },
+  {
+    "name": "set2",
+    "emb_size": 150,
+    "k": 15,
+    "window_size": 5,
+    "epochs": 3,
+    "lr": 0.025,
+    "batch_size": 4096,
+    "num_pairs": 1196102,
+    "log_interval": 50,
+    "epoch_avg_loss": [
+      4.608513468988233,
+      3.8124634372407065,
+      3.6307499196104973
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "step": 50,
+        "global_step": 50,
+        "loss": 6.119711780548096
+      },
+      {
+        "epoch": 1,
+        "step": 100,
+        "global_step": 100,
+        "loss": 4.5992000293731685
+      },
+      {
+        "epoch": 1,
+        "step": 150,
+        "global_step": 150,
+        "loss": 4.342830076217651
+      },
+      {
+        "epoch": 1,
+        "step": 200,
+        "global_step": 200,
+        "loss": 4.2253669118881225
+      },
+      {
+        "epoch": 1,
+        "step": 250,
+        "global_step": 250,
+        "loss": 4.156319150924682
+      },
+      {
+        "epoch": 1,
+        "step": 293,
+        "global_step": 293,
+        "loss": 4.13149256451669
+      },
+      {
+        "epoch": 2,
+        "step": 50,
+        "global_step": 343,
+        "loss": 3.8030255174636842
+      },
+      {
+        "epoch": 2,
+        "step": 100,
+        "global_step": 393,
+        "loss": 3.8085448265075685
+      },
+      {
+        "epoch": 2,
+        "step": 150,
+        "global_step": 443,
+        "loss": 3.803473701477051
+      },
+      {
+        "epoch": 2,
+        "step": 200,
+        "global_step": 493,
+        "loss": 3.817908673286438
+      },
+      {
+        "epoch": 2,
+        "step": 250,
+        "global_step": 543,
+        "loss": 3.8246092081069945
+      },
+      {
+        "epoch": 2,
+        "step": 293,
+        "global_step": 586,
+        "loss": 3.8181221577511946
+      },
+      {
+        "epoch": 3,
+        "step": 50,
+        "global_step": 636,
+        "loss": 3.598852767944336
+      },
+      {
+        "epoch": 3,
+        "step": 100,
+        "global_step": 686,
+        "loss": 3.597674503326416
+      },
+      {
+        "epoch": 3,
+        "step": 150,
+        "global_step": 736,
+        "loss": 3.6291701078414915
+      },
+      {
+        "epoch": 3,
+        "step": 200,
+        "global_step": 786,
+        "loss": 3.6466950941085816
+      },
+      {
+        "epoch": 3,
+        "step": 250,
+        "global_step": 836,
+        "loss": 3.652436122894287
+      },
+      {
+        "epoch": 3,
+        "step": 293,
+        "global_step": 879,
+        "loss": 3.665165680012899
+      }
+    ],
+    "embedding_file": "a2_outputs\\set2_embeddings.txt",
+    "eval": {
+      "topn": 5,
+      "total": 2594,
+      "covered": 2594,
+      "correct": 35,
+      "coverage": 1.0,
+      "overall_accuracy": 0.013492675404780262,
+      "covered_accuracy": 0.013492675404780262
+    }
+  }
+]
