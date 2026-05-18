@@ -1,0 +1,43 @@
+{
+  "model_config": "355M",
+  "model_path": "gpt2-355M.pth",
+  "data_path": "instruction-data.json",
+  "mask_instructions": 1,
+  "device": "cuda:0",
+  "num_epochs": 5,
+  "batch_size": 8,
+  "learning_rate": 5e-05,
+  "weight_decay": 0.1,
+  "seed": 123,
+  "shuffle_split": 0,
+  "train_size": 935,
+  "test_size": 110,
+  "val_size": 55,
+  "train_losses": [
+    0.7957817651013024,
+    0.33707040236291724,
+    0.1662586508716783,
+    0.10203330877881783,
+    0.06276073709974049
+  ],
+  "val_losses": [
+    0.6652130782604218,
+    0.6597604687724795,
+    0.7876494612012591,
+    0.7648187386138099,
+    0.7858914711645671
+  ],
+  "tokens_seen": [
+    17876,
+    35752,
+    53628,
+    71504,
+    89380
+  ],
+  "best_val_loss": 0.6597604687724795,
+  "restore_best_val": 0,
+  "save_path": "a4_outputs\\finalepoch_mask\\sft_model_mask.pth",
+  "responses_path": "a4_outputs\\finalepoch_mask\\responses_mask.json",
+  "loss_plot_path": "a4_outputs\\finalepoch_mask\\loss_mask.png",
+  "loss_pdf_path": "a4_outputs\\finalepoch_mask\\loss_mask.pdf"
+}

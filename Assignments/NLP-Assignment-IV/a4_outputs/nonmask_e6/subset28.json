@@ -1,0 +1,170 @@
+﻿[
+    {
+        "instruction":  "Rewrite the sentence using a simile.",
+        "input":  "The car is very fast.",
+        "output":  "The car is as fast as lightning.",
+        "model_response":  "The car is as fast as a cheetah."
+    },
+    {
+        "instruction":  "Correct the punctuation in the sentence.",
+        "input":  "Its time to go home.",
+        "output":  "The corrected sentence should be: \u0027It\u0027s time to go home.\u0027",
+        "model_response":  "Its time to go home."
+    },
+    {
+        "instruction":  "Create a sentence using the word \u0027nostalgia\u0027.",
+        "input":  "",
+        "output":  "Nostalgia washed over her as she looked through the old photos.",
+        "model_response":  "Her nostalgia for the past was strong, and she felt a sense of relief at the end of the journey."
+    },
+    {
+        "instruction":  "Identify the type of sentence.",
+        "input":  "Did you finish the report?",
+        "output":  "The type of sentence is interrogative.",
+        "model_response":  "The type of sentence is imperative."
+    },
+    {
+        "instruction":  "Convert 3 kilometers to meters.",
+        "input":  "",
+        "output":  "3 kilometers is 3000 meters.",
+        "model_response":  "3 kilometers is 3000 meters."
+    },
+    {
+        "instruction":  "Pick out the adjective from the following list.",
+        "input":  "run, tall, quickly",
+        "output":  "The correct adjective from the list is \u0027tall.\u0027",
+        "model_response":  "The adjectives from the list are \u0027runny\u0027 and \u0027tired\u0027."
+    },
+    {
+        "instruction":  "Translate \u0027library\u0027 into Spanish.",
+        "input":  "",
+        "output":  "The Spanish word for \u0027library\u0027 is \u0027biblioteca\u0027.",
+        "model_response":  "The Spanish translation of \u0027library\u0027 is \u0027la libros\u0027."
+    },
+    {
+        "instruction":  "What is the opposite of \u0027hot\u0027?",
+        "input":  "",
+        "output":  "The opposite of \u0027hot\u0027 is \u0027cold\u0027.",
+        "model_response":  "The opposite of \u0027hot\u0027 is \u0027cold\u0027."
+    },
+    {
+        "instruction":  "List five different types of vegetables.",
+        "input":  "",
+        "output":  "1. Carrot\n2. Broccoli\n3. Cucumber\n4. Tomato\n5. Spinach",
+        "model_response":  "1. Carrot\n2. Broccoli\n3. Cucumber\n4. Tomato\n5. Spinach"
+    },
+    {
+        "instruction":  "What is the molecular formula for carbon dioxide?",
+        "input":  "",
+        "output":  "The molecular formula for carbon dioxide is CO2.",
+        "model_response":  "The molecular formula for carbon dioxide is CO2."
+    },
+    {
+        "instruction":  "Generate a sentence using the word \u0027innovative\u0027.",
+        "input":  "",
+        "output":  "The company is known for its innovative products.",
+        "model_response":  "Her innovative ideas led to the success of the project."
+    },
+    {
+        "instruction":  "Generate a sentence using the word \u0027transient.\u0027",
+        "input":  "",
+        "output":  "The transient nature of her visit left a lasting impression.",
+        "model_response":  "She is very transient and is always on the move."
+    },
+    {
+        "instruction":  "What is the opposite of \u0027rich\u0027?",
+        "input":  "",
+        "output":  "The opposite of \u0027rich\u0027 is \u0027poor\u0027.",
+        "model_response":  "The opposite of \u0027rich\u0027 is \u0027poor\u0027."
+    },
+    {
+        "instruction":  "Classify the following items: bicycle, rose, tiger.",
+        "input":  "",
+        "output":  "Vehicles: Bicycle\nPlants: Rose\nAnimals: Tiger",
+        "model_response":  "Animals: Tiger\nPlants: Rose\nElectronics: Bicycle"
+    },
+    {
+        "instruction":  "Reword the following sentence to the future tense.",
+        "input":  "He is reading a novel inspired by his grandmother.",
+        "output":  "He will be reading a novel inspired by his grandmother.",
+        "model_response":  "He is reading a novel inspired by his grandmother."
+    },
+    {
+        "instruction":  "What is an antonym of \u0027old\u0027?",
+        "input":  "",
+        "output":  "young.",
+        "model_response":  "An antonym of \u0027old\u0027 is \u0027young\u0027."
+    },
+    {
+        "instruction":  "What is an antonym of \u0027complicated\u0027?",
+        "input":  "",
+        "output":  "An antonym of \u0027complicated\u0027 is \u0027simple\u0027.",
+        "model_response":  "An antonym of \u0027complicated\u0027 is \u0027simplified\u0027."
+    },
+    {
+        "instruction":  "Classify the following substances as acid, base, or neutral.",
+        "input":  "Lemon juice, Soap, Water",
+        "output":  "Acid: Lemon juice\nBase: Soap\nNeutral: Water",
+        "model_response":  "Acid: Soap\nBase: Soap\nNeutral: Soap"
+    },
+    {
+        "instruction":  "Translate \u0027I am lost\u0027 into Italian.",
+        "input":  "",
+        "output":  "The Italian translation of \u0027I am lost\u0027 is \u0027Mi sono perso\u0027 (if male) or \u0027Mi sono persa\u0027 (if female).",
+        "model_response":  "Cosa stai facendo?"
+    },
+    {
+        "instruction":  "Create a simile with the word \u0027as cold as\u0027.",
+        "input":  "",
+        "output":  "Her hands were as cold as ice.",
+        "model_response":  "The room was as cold as ice."
+    },
+    {
+        "instruction":  "Convert the following number from Roman numerals: IX.",
+        "input":  "",
+        "output":  "The number IX in Roman numerals is 9.",
+        "model_response":  "10,000,000."
+    },
+    {
+        "instruction":  "Identify the main verb in the sentence.",
+        "input":  "The dog barked loudly.",
+        "output":  "The main verb in the sentence is \u0027barked\u0027.",
+        "model_response":  "The main verb in the sentence is \u0027bark.\u0027"
+    },
+    {
+        "instruction":  "What is the chemical formula for ammonium nitrate?",
+        "input":  "",
+        "output":  "The chemical formula for ammonium nitrate is NH4NO3.",
+        "model_response":  "The chemical formula for ammonium nitrate is: NH3."
+    },
+    {
+        "instruction":  "Name three essential vitamins for human health.",
+        "input":  "",
+        "output":  "1. Vitamin A\n2. Vitamin C\n3. Vitamin D",
+        "model_response":  "1. Calcium\n2. Iron\n3. Magnesium"
+    },
+    {
+        "instruction":  "Convert 200 centimeters to meters.",
+        "input":  "",
+        "output":  "200 centimeters is 2 meters.",
+        "model_response":  "200 centimeters is 0.2 meters."
+    },
+    {
+        "instruction":  "Generate a sentence using the word \u0027generous\u0027.",
+        "input":  "",
+        "output":  "He is very generous and always helps those in need.",
+        "model_response":  "She is very generous and always helps those in need."
+    },
+    {
+        "instruction":  "What are the first 10 elements of the Fibonacci sequence?",
+        "input":  "",
+        "output":  "0, 1, 1, 2, 3, 5, 8, 13, 21, 34.",
+        "model_response":  "1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 25, 29, 36, 49, 64, 71, 78, 86, 99."
+    },
+    {
+        "instruction":  "Convert 50 miles per hour to kilometers per hour.",
+        "input":  "",
+        "output":  "50 miles per hour is approximately 80.47 kilometers per hour.",
+        "model_response":  "50 miles per hour is approximately 32.19 kilometers per hour."
+    }
+]

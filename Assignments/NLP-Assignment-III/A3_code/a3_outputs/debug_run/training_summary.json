@@ -1,0 +1,65 @@
+{
+  "data_file": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\data\\wiki_zh_extracted_smoke",
+  "tokenizer_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\wikizh_tokenizer_smoke.json",
+  "output_dir": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\debug_run",
+  "device": "cuda",
+  "model_config": {
+    "vocab_size": 8000,
+    "context_length": 10,
+    "emb_dim": 12,
+    "n_heads": 2,
+    "n_layers": 2,
+    "drop_rate": 0.0,
+    "qkv_bias": false
+  },
+  "total_parameters": 195840,
+  "batch_size": 4,
+  "n_epochs_minimum": 1,
+  "train_ratio": 0.9,
+  "learning_rate": 0.0001,
+  "eval_freq": 5,
+  "eval_iter": 2,
+  "save_ckpt_freq": 10,
+  "target_tokens": 1000,
+  "num_workers": 0,
+  "max_files": null,
+  "max_steps": 20,
+  "seed": 123,
+  "debug": true,
+  "tokens_seen_history": [
+    200,
+    400,
+    600,
+    800
+  ],
+  "train_losses": [
+    9.14026165008545,
+    9.13581371307373,
+    9.132254600524902,
+    9.129241943359375
+  ],
+  "val_losses": [
+    9.1539945602417,
+    9.152844429016113,
+    9.151644706726074,
+    9.150588512420654
+  ],
+  "loss_plot_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\debug_run\\loss.pdf",
+  "final_model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\debug_run\\model_final.pth",
+  "training_summary": {
+    "epochs_completed": 1,
+    "global_step": 20,
+    "tokens_seen": 800,
+    "final_train_loss": 9.129241943359375,
+    "final_val_loss": 9.150588512420654,
+    "final_val_perplexity": 9419.982524505524,
+    "target_tokens_reached": false,
+    "data_info": {
+      "data_mode": "streaming",
+      "total_files": 3,
+      "train_files": 2,
+      "val_files": 1
+    },
+    "checkpoint_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\debug_run\\checkpoint_final.pt"
+  }
+}

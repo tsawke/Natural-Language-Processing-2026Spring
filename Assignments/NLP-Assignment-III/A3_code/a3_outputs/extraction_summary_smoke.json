@@ -1,0 +1,12 @@
+{
+  "zip_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\wiki_zh_2019.zip",
+  "output_dir": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\data\\wiki_zh_extracted_smoke",
+  "files_processed": 3,
+  "documents_written": 157,
+  "characters_written": 1090521,
+  "skipped_lines": 0,
+  "malformed_json_lines": 0,
+  "subfolder_counts": {
+    "AA": 3
+  }
+}

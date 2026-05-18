@@ -1,0 +1,52 @@
+﻿{
+    "model_config":  "355M",
+    "model_path":  "gpt2-355M.pth",
+    "data_path":  "instruction-data.json",
+    "mask_instructions":  0,
+    "device":  "cuda:0",
+    "num_epochs":  8,
+    "batch_size":  8,
+    "learning_rate":  5E-05,
+    "weight_decay":  0.1,
+    "seed":  123,
+    "shuffle_split":  0,
+    "train_size":  935,
+    "test_size":  110,
+    "val_size":  55,
+    "train_losses":  [
+                         0.8038089835745656,
+                         0.44864348952586836,
+                         0.31304182468825936,
+                         0.25083932344220644,
+                         0.2125906434833494,
+                         0.1925989979097986,
+                         0.181397636858826,
+                         0.16957928953517196
+                     ],
+    "val_losses":  [
+                       0.6552318334579468,
+                       0.6259747275284359,
+                       0.6509062732969012,
+                       0.6874112146241325,
+                       0.6975442681993756,
+                       0.7206055266516549,
+                       0.7773332936423165,
+                       0.7527723397527423
+                   ],
+    "tokens_seen":  [
+                        52760,
+                        105520,
+                        158280,
+                        211040,
+                        263800,
+                        316560,
+                        369320,
+                        422080
+                    ],
+    "best_val_loss":  0.6259747275284359,
+    "restore_best_val":  0,
+    "save_path":  "a4_outputs\\nonmask\\sft_model_nonmask.pth",
+    "responses_path":  "a4_outputs\\nonmask\\responses_nonmask.json",
+    "loss_plot_path":  "a4_outputs\\nonmask\\loss_nonmask.png",
+    "loss_pdf_path":  "a4_outputs\\nonmask\\loss_nonmask.pdf"
+}

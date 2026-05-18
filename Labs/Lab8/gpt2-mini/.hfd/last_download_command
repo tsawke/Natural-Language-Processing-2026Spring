@@ -1,0 +1,1 @@
+REPO_ID=erwanf/gpt2-mini TOOL=aria2c INCLUDE_PATTERNS= EXCLUDE_PATTERNS= DATASET=0 HF_USERNAME= HF_TOKEN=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 HF_ENDPOINT=https://hf-mirror.com REVISION=main

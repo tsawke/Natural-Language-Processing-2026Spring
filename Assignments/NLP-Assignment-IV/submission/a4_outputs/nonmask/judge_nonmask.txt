@@ -1,0 +1,3 @@
+﻿Ollama running locally: True
+Number of scores: 110 of 110
+Average score: 2.40

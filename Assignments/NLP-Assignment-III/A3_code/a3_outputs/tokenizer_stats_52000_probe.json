@@ -1,0 +1,11 @@
+{
+  "input_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\data\\wiki_zh_extracted_smoke",
+  "file_count": 3,
+  "vocab_size": 52000,
+  "pre_tokenizer": "ByteLevel",
+  "min_frequency": 2,
+  "training_backend": "files",
+  "threads": 4,
+  "tokenizer_output": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Assignments\\NLP-Assignment-III\\A3_code\\a3_outputs\\wikizh_tokenizer_52000_probe.json",
+  "total_tokens": 538066
+}
