@@ -1,0 +1,124 @@
+{
+  "model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\pythia-1b",
+  "model_short_name": "pythia-1b",
+  "prompt_type": "joy_sadness_0",
+  "num_input_examples": 6600,
+  "num_filtered_examples": 654,
+  "filter_accuracy": 0.09909090909090909,
+  "class_counts": {
+    "anger": 536,
+    "boredom": 0,
+    "disgust": 3,
+    "fear": 10,
+    "guilt": 0,
+    "joy": 6,
+    "neutral": 0,
+    "pride": 20,
+    "relief": 36,
+    "sadness": 25,
+    "shame": 0,
+    "surprise": 18,
+    "trust": 0
+  },
+  "skip_in_domain_filter": false,
+  "drop_rare_filtered_classes": true,
+  "min_class_count": 2,
+  "dropped_filtered_classes": [
+    "guilt"
+  ],
+  "retained_emotions": [
+    "anger",
+    "disgust",
+    "fear",
+    "joy",
+    "pride",
+    "relief",
+    "sadness",
+    "surprise"
+  ],
+  "best_test_layer": 15,
+  "best_test_accuracy": 0.9618320610687023,
+  "final_layer_test_accuracy": 0.9618320610687023,
+  "results": [
+    {
+      "layer": 0,
+      "accuracy_train": 0.9407265774378585,
+      "accuracy_test": 0.8320610687022901
+    },
+    {
+      "layer": 1,
+      "accuracy_train": 0.9694072657743786,
+      "accuracy_test": 0.8396946564885496
+    },
+    {
+      "layer": 2,
+      "accuracy_train": 0.9904397705544933,
+      "accuracy_test": 0.8396946564885496
+    },
+    {
+      "layer": 3,
+      "accuracy_train": 0.9961759082217974,
+      "accuracy_test": 0.8015267175572519
+    },
+    {
+      "layer": 4,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8244274809160306
+    },
+    {
+      "layer": 5,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.816793893129771
+    },
+    {
+      "layer": 6,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8778625954198473
+    },
+    {
+      "layer": 7,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8778625954198473
+    },
+    {
+      "layer": 8,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8931297709923665
+    },
+    {
+      "layer": 9,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9236641221374046
+    },
+    {
+      "layer": 10,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9236641221374046
+    },
+    {
+      "layer": 11,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9312977099236641
+    },
+    {
+      "layer": 12,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9312977099236641
+    },
+    {
+      "layer": 13,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9465648854961832
+    },
+    {
+      "layer": 14,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9389312977099237
+    },
+    {
+      "layer": 15,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9618320610687023
+    }
+  ]
+}

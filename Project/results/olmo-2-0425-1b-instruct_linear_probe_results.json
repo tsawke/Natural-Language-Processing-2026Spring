@@ -1,0 +1,108 @@
+{
+  "model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\OLMo-2-0425-1B-Instruct",
+  "model_short_name": "OLMo-2-0425-1B-Instruct",
+  "prompt_type": "joy_sadness_0",
+  "num_input_examples": 6600,
+  "num_filtered_examples": 2901,
+  "filter_accuracy": 0.4395454545454546,
+  "class_counts": {
+    "anger": 489,
+    "boredom": 354,
+    "disgust": 136,
+    "fear": 412,
+    "guilt": 115,
+    "joy": 430,
+    "neutral": 12,
+    "pride": 253,
+    "relief": 279,
+    "sadness": 248,
+    "shame": 4,
+    "surprise": 127,
+    "trust": 42
+  },
+  "best_test_layer": 15,
+  "best_test_accuracy": 0.9604130808950087,
+  "final_layer_test_accuracy": 0.9604130808950087,
+  "results": [
+    {
+      "layer": 0,
+      "accuracy_train": 0.4099137931034483,
+      "accuracy_test": 0.3528399311531842
+    },
+    {
+      "layer": 1,
+      "accuracy_train": 0.5487068965517241,
+      "accuracy_test": 0.4406196213425129
+    },
+    {
+      "layer": 2,
+      "accuracy_train": 0.6948275862068966,
+      "accuracy_test": 0.5232358003442341
+    },
+    {
+      "layer": 3,
+      "accuracy_train": 0.7788793103448276,
+      "accuracy_test": 0.5817555938037866
+    },
+    {
+      "layer": 4,
+      "accuracy_train": 0.8469827586206896,
+      "accuracy_test": 0.6075731497418244
+    },
+    {
+      "layer": 5,
+      "accuracy_train": 0.868103448275862,
+      "accuracy_test": 0.6592082616179001
+    },
+    {
+      "layer": 6,
+      "accuracy_train": 0.9120689655172414,
+      "accuracy_test": 0.6919104991394148
+    },
+    {
+      "layer": 7,
+      "accuracy_train": 0.9637931034482758,
+      "accuracy_test": 0.7762478485370051
+    },
+    {
+      "layer": 8,
+      "accuracy_train": 0.9728448275862069,
+      "accuracy_test": 0.7917383820998278
+    },
+    {
+      "layer": 9,
+      "accuracy_train": 0.9991379310344828,
+      "accuracy_test": 0.8726333907056799
+    },
+    {
+      "layer": 10,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8898450946643718
+    },
+    {
+      "layer": 11,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9294320137693631
+    },
+    {
+      "layer": 12,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9483648881239243
+    },
+    {
+      "layer": 13,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9586919104991394
+    },
+    {
+      "layer": 14,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9586919104991394
+    },
+    {
+      "layer": 15,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9604130808950087
+    }
+  ]
+}

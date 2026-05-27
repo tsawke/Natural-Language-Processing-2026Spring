@@ -1,0 +1,29 @@
+{
+  "completed": [
+    {
+      "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "local_name": "Qwen3-4B-Instruct-2507",
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\Qwen3-4B-Instruct-2507",
+      "status": "downloaded"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "local_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\DeepSeek-R1-Distill-Qwen-1.5B",
+      "status": "downloaded"
+    },
+    {
+      "model_id": "Shanghai_AI_Laboratory/internlm2_5-1_8b-chat",
+      "local_name": "internlm2_5-1_8b-chat",
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\internlm2_5-1_8b-chat",
+      "status": "downloaded"
+    },
+    {
+      "model_id": "OpenBMB/MiniCPM4-0.5B",
+      "local_name": "MiniCPM4-0.5B",
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\MiniCPM4-0.5B",
+      "status": "downloaded"
+    }
+  ],
+  "failed": []
+}

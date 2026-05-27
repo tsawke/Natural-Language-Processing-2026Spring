@@ -1,0 +1,188 @@
+{
+  "model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\DeepSeek-R1-Distill-Qwen-1.5B",
+  "model_short_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+  "prompt_type": "joy_sadness_0",
+  "num_input_examples": 6600,
+  "num_filtered_examples": 2002,
+  "filter_accuracy": 0.30333333333333334,
+  "class_counts": {
+    "anger": 275,
+    "boredom": 138,
+    "disgust": 0,
+    "fear": 382,
+    "guilt": 24,
+    "joy": 242,
+    "neutral": 13,
+    "pride": 176,
+    "relief": 215,
+    "sadness": 192,
+    "shame": 18,
+    "surprise": 258,
+    "trust": 69
+  },
+  "skip_in_domain_filter": false,
+  "drop_rare_filtered_classes": true,
+  "min_class_count": 2,
+  "dropped_filtered_classes": [
+    "disgust"
+  ],
+  "retained_emotions": [
+    "anger",
+    "boredom",
+    "fear",
+    "guilt",
+    "joy",
+    "neutral",
+    "pride",
+    "relief",
+    "sadness",
+    "shame",
+    "surprise",
+    "trust"
+  ],
+  "best_test_layer": 24,
+  "best_test_accuracy": 0.9077306733167082,
+  "final_layer_test_accuracy": 0.8902743142144638,
+  "results": [
+    {
+      "layer": 0,
+      "accuracy_train": 0.8782011242973142,
+      "accuracy_test": 0.48129675810473815
+    },
+    {
+      "layer": 1,
+      "accuracy_train": 0.9862585883822611,
+      "accuracy_test": 0.486284289276808
+    },
+    {
+      "layer": 2,
+      "accuracy_train": 0.9993753903810119,
+      "accuracy_test": 0.5187032418952618
+    },
+    {
+      "layer": 3,
+      "accuracy_train": 0.9993753903810119,
+      "accuracy_test": 0.5461346633416458
+    },
+    {
+      "layer": 4,
+      "accuracy_train": 0.9993753903810119,
+      "accuracy_test": 0.5411471321695761
+    },
+    {
+      "layer": 5,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.5660847880299252
+    },
+    {
+      "layer": 6,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.543640897755611
+    },
+    {
+      "layer": 7,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.5586034912718204
+    },
+    {
+      "layer": 8,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.5660847880299252
+    },
+    {
+      "layer": 9,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.5910224438902744
+    },
+    {
+      "layer": 10,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.6433915211970075
+    },
+    {
+      "layer": 11,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.6334164588528678
+    },
+    {
+      "layer": 12,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.6433915211970075
+    },
+    {
+      "layer": 13,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.6783042394014963
+    },
+    {
+      "layer": 14,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.6783042394014963
+    },
+    {
+      "layer": 15,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.7456359102244389
+    },
+    {
+      "layer": 16,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.7655860349127181
+    },
+    {
+      "layer": 17,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.7630922693266833
+    },
+    {
+      "layer": 18,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.7805486284289277
+    },
+    {
+      "layer": 19,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.7755610972568578
+    },
+    {
+      "layer": 20,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8827930174563591
+    },
+    {
+      "layer": 21,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9027431421446384
+    },
+    {
+      "layer": 22,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8977556109725686
+    },
+    {
+      "layer": 23,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8952618453865336
+    },
+    {
+      "layer": 24,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9077306733167082
+    },
+    {
+      "layer": 25,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8877805486284289
+    },
+    {
+      "layer": 26,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8952618453865336
+    },
+    {
+      "layer": 27,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.8902743142144638
+    }
+  ]
+}

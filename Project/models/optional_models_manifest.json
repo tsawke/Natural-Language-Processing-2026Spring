@@ -1,0 +1,82 @@
+{
+  "completed": [
+    {
+      "repo_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "local_name": "Qwen2.5-0.5B-Instruct",
+      "batch_size": 8,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\Qwen2.5-0.5B-Instruct",
+      "status": "already_present"
+    },
+    {
+      "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "local_name": "Qwen2.5-1.5B-Instruct",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\Qwen2.5-1.5B-Instruct",
+      "status": "already_present"
+    },
+    {
+      "repo_id": "Qwen/Qwen2.5-3B-Instruct",
+      "local_name": "Qwen2.5-3B-Instruct",
+      "batch_size": 2,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\Qwen2.5-3B-Instruct",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "local_name": "OLMo-2-0425-1B-Instruct",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\OLMo-2-0425-1B-Instruct",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "internlm/internlm2_5-1_8b-chat",
+      "local_name": "internlm2_5-1_8b-chat",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\internlm2_5-1_8b-chat",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "local_name": "SmolLM2-1.7B-Instruct",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\SmolLM2-1.7B-Instruct",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "local_name": "TinyLlama-1.1B-Chat-v1.0",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\TinyLlama-1.1B-Chat-v1.0",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "EleutherAI/pythia-1b",
+      "local_name": "pythia-1b",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\pythia-1b",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "openbmb/MiniCPM4-0.5B",
+      "local_name": "MiniCPM4-0.5B",
+      "batch_size": 8,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\MiniCPM4-0.5B",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "local_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "batch_size": 4,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\DeepSeek-R1-Distill-Qwen-1.5B",
+      "status": "downloaded"
+    },
+    {
+      "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "local_name": "Qwen3-4B-Instruct-2507",
+      "batch_size": 1,
+      "local_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\Qwen3-4B-Instruct-2507",
+      "status": "downloaded"
+    }
+  ],
+  "failed": []
+}

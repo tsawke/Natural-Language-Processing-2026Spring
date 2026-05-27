@@ -1,0 +1,17 @@
+{
+  "completed": [
+    {
+      "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "local_name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "batch_size": 4,
+      "status": "evaluated"
+    },
+    {
+      "repo_id": "EleutherAI/pythia-1b",
+      "local_name": "pythia-1b",
+      "batch_size": 4,
+      "status": "evaluated"
+    }
+  ],
+  "failed": []
+}

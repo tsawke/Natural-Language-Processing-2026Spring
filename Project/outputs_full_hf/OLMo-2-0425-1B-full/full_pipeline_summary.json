@@ -1,0 +1,277 @@
+{
+  "model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\OLMo-2-0425-1B-Instruct",
+  "model_short_name": "OLMo-2-0425-1B-full",
+  "num_input_examples": 6600,
+  "num_layers": 16,
+  "layer_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "steps": [
+    "filter",
+    "bbox",
+    "hidden",
+    "emotion_probe",
+    "nonlinear_probe",
+    "appraisal_probe",
+    "zero",
+    "random",
+    "patch",
+    "emotion_promotion",
+    "appraisal_surgery"
+  ],
+  "num_filtered_examples": 2901,
+  "filter_accuracy": 0.4395454545454546,
+  "class_counts": {
+    "anger": 489,
+    "boredom": 354,
+    "disgust": 136,
+    "fear": 412,
+    "guilt": 115,
+    "joy": 430,
+    "neutral": 12,
+    "pride": 253,
+    "relief": 279,
+    "sadness": 248,
+    "shame": 4,
+    "surprise": 127,
+    "trust": 42
+  },
+  "retained_emotions": [
+    "anger",
+    "boredom",
+    "disgust",
+    "fear",
+    "guilt",
+    "joy",
+    "neutral",
+    "pride",
+    "relief",
+    "sadness",
+    "shame",
+    "surprise",
+    "trust"
+  ],
+  "bbox_appraisal_to_emotion": {
+    "accuracy_train": 0.571551724137931,
+    "accuracy_test": 0.5283993115318416
+  },
+  "emotion_probe": {
+    "best_layer": 14,
+    "best_test_accuracy": 0.9655765920826161
+  },
+  "nonlinear_emotion_probe": {
+    "best_layer": 13,
+    "best_test_accuracy": 0.9569707401032702
+  },
+  "appraisal_probe": {
+    "mean_best_r2_test": 0.26638383269309995,
+    "best_by_appraisal": {
+      "predict_event": {
+        "best_layer": 8,
+        "best_r2_test": 0.17309647798538208
+      },
+      "pleasantness": {
+        "best_layer": 9,
+        "best_r2_test": 0.6607959866523743
+      },
+      "other_responsblt": {
+        "best_layer": 8,
+        "best_r2_test": 0.32411593198776245
+      },
+      "chance_control": {
+        "best_layer": 7,
+        "best_r2_test": 0.23804378509521484
+      },
+      "suddenness": {
+        "best_layer": 9,
+        "best_r2_test": 0.3334900140762329
+      },
+      "familiarity": {
+        "best_layer": 11,
+        "best_r2_test": 0.19799691438674927
+      },
+      "unpleasantness": {
+        "best_layer": 9,
+        "best_r2_test": 0.569456934928894
+      },
+      "goal_relevance": {
+        "best_layer": 8,
+        "best_r2_test": 0.23372507095336914
+      },
+      "self_responsblt": {
+        "best_layer": 10,
+        "best_r2_test": 0.35880959033966064
+      },
+      "predict_conseq": {
+        "best_layer": 2,
+        "best_r2_test": 0.021910488605499268
+      },
+      "goal_support": {
+        "best_layer": 9,
+        "best_r2_test": 0.43556708097457886
+      },
+      "urgency": {
+        "best_layer": 3,
+        "best_r2_test": 0.12111151218414307
+      },
+      "self_control": {
+        "best_layer": 8,
+        "best_r2_test": 0.16292643547058105
+      },
+      "other_control": {
+        "best_layer": 8,
+        "best_r2_test": 0.17067354917526245
+      },
+      "accept_conseq": {
+        "best_layer": 5,
+        "best_r2_test": 0.07039570808410645
+      },
+      "standards": {
+        "best_layer": 9,
+        "best_r2_test": 0.3469920754432678
+      },
+      "social_norms": {
+        "best_layer": 7,
+        "best_r2_test": 0.3192927837371826
+      },
+      "attention": {
+        "best_layer": 8,
+        "best_r2_test": 0.13618916273117065
+      },
+      "not_consider": {
+        "best_layer": 9,
+        "best_r2_test": 0.3008265495300293
+      },
+      "effort": {
+        "best_layer": 9,
+        "best_r2_test": 0.15226060152053833
+      }
+    }
+  },
+  "zero_intervention": {
+    "strongest_center_layer": 13,
+    "mean_gold_logit_delta": -11.31177806854248,
+    "mean_gold_prob_delta": -0.6749574542045593,
+    "mean_abs_logit_delta": 5.052938461303711
+  },
+  "random_intervention": {
+    "strongest_center_layer": 13,
+    "mean_gold_logit_delta": -16.169221878051758,
+    "mean_gold_prob_delta": -0.715834379196167,
+    "mean_abs_logit_delta": 9.397095680236816
+  },
+  "activation_patching": {
+    "best_center_layer": 13,
+    "layers": [
+      12,
+      13,
+      14
+    ],
+    "num_pairs": 20,
+    "mean_source_logit_gain": 7.819921875,
+    "mean_target_logit_delta": -6.297265625,
+    "mean_source_prob_gain": 0.7451788619160652
+  },
+  "emotion_promotion": {
+    "anger": {
+      "best_center_layer": 9,
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "mean_promoted_logit_delta": 1.9568036794662476,
+      "mean_promoted_prob_delta": 0.8083174824714661
+    },
+    "joy": {
+      "best_center_layer": 9,
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "mean_promoted_logit_delta": 4.751578330993652,
+      "mean_promoted_prob_delta": 0.8262711763381958
+    },
+    "fear": {
+      "best_center_layer": 9,
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "mean_promoted_logit_delta": -2.5561201572418213,
+      "mean_promoted_prob_delta": 0.8469771146774292
+    },
+    "sadness": {
+      "best_center_layer": 9,
+      "layers": [
+        8,
+        9,
+        10
+      ],
+      "mean_promoted_logit_delta": 8.41187572479248,
+      "mean_promoted_prob_delta": 0.9194981455802917
+    }
+  },
+  "appraisal_surgery": {
+    "pleasantness:+1.0": {
+      "layers": [
+        4,
+        5,
+        6
+      ],
+      "top_mean_prob_deltas": {
+        "joy": 0.7127146124839783,
+        "anger": -0.17279887199401855,
+        "fear": -0.13601724803447723,
+        "boredom": -0.09469138085842133,
+        "relief": -0.08705711364746094
+      }
+    },
+    "pleasantness:-1.0": {
+      "layers": [
+        4,
+        5,
+        6
+      ],
+      "top_mean_prob_deltas": {
+        "sadness": 0.19249817728996277,
+        "shame": 0.15921269357204437,
+        "joy": -0.15215064585208893,
+        "fear": 0.14190281927585602,
+        "anger": -0.13287822902202606
+      }
+    },
+    "other_responsblt:+1.0": {
+      "layers": [
+        0,
+        1,
+        2
+      ],
+      "top_mean_prob_deltas": {
+        "surprise": 0.27912867069244385,
+        "joy": 0.2000097632408142,
+        "anger": -0.1626240760087967,
+        "relief": -0.09088866412639618,
+        "fear": -0.07872504740953445
+      }
+    }
+  },
+  "status": "completed"
+}

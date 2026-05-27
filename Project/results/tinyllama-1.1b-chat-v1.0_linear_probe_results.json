@@ -1,0 +1,138 @@
+{
+  "model_path": "D:\\workspace\\Natural-Language-Processing-2026Spring\\Project\\models\\TinyLlama-1.1B-Chat-v1.0",
+  "model_short_name": "TinyLlama-1.1B-Chat-v1.0",
+  "prompt_type": "joy_sadness_0",
+  "num_input_examples": 6600,
+  "num_filtered_examples": 877,
+  "filter_accuracy": 0.13287878787878787,
+  "class_counts": {
+    "anger": 318,
+    "boredom": 0,
+    "disgust": 0,
+    "fear": 28,
+    "guilt": 0,
+    "joy": 46,
+    "neutral": 0,
+    "pride": 3,
+    "relief": 13,
+    "sadness": 0,
+    "shame": 0,
+    "surprise": 469,
+    "trust": 0
+  },
+  "best_test_layer": 20,
+  "best_test_accuracy": 0.9715909090909091,
+  "final_layer_test_accuracy": 0.9659090909090909,
+  "results": [
+    {
+      "layer": 0,
+      "accuracy_train": 0.5920114122681883,
+      "accuracy_test": 0.6079545454545454
+    },
+    {
+      "layer": 1,
+      "accuracy_train": 0.609129814550642,
+      "accuracy_test": 0.6477272727272727
+    },
+    {
+      "layer": 2,
+      "accuracy_train": 0.6319543509272468,
+      "accuracy_test": 0.6363636363636364
+    },
+    {
+      "layer": 3,
+      "accuracy_train": 0.6761768901569187,
+      "accuracy_test": 0.7045454545454546
+    },
+    {
+      "layer": 4,
+      "accuracy_train": 0.7232524964336662,
+      "accuracy_test": 0.7329545454545454
+    },
+    {
+      "layer": 5,
+      "accuracy_train": 0.7746077032810271,
+      "accuracy_test": 0.7613636363636364
+    },
+    {
+      "layer": 6,
+      "accuracy_train": 0.8017118402282454,
+      "accuracy_test": 0.7556818181818182
+    },
+    {
+      "layer": 7,
+      "accuracy_train": 0.8430813124108416,
+      "accuracy_test": 0.7784090909090909
+    },
+    {
+      "layer": 8,
+      "accuracy_train": 0.8487874465049928,
+      "accuracy_test": 0.8068181818181818
+    },
+    {
+      "layer": 9,
+      "accuracy_train": 0.8687589158345221,
+      "accuracy_test": 0.8238636363636364
+    },
+    {
+      "layer": 10,
+      "accuracy_train": 0.8815977175463623,
+      "accuracy_test": 0.8409090909090909
+    },
+    {
+      "layer": 11,
+      "accuracy_train": 0.9015691868758916,
+      "accuracy_test": 0.8181818181818182
+    },
+    {
+      "layer": 12,
+      "accuracy_train": 0.9300998573466477,
+      "accuracy_test": 0.8579545454545454
+    },
+    {
+      "layer": 13,
+      "accuracy_train": 0.9614835948644793,
+      "accuracy_test": 0.8636363636363636
+    },
+    {
+      "layer": 14,
+      "accuracy_train": 0.9757489300998573,
+      "accuracy_test": 0.9090909090909091
+    },
+    {
+      "layer": 15,
+      "accuracy_train": 0.978601997146933,
+      "accuracy_test": 0.9034090909090909
+    },
+    {
+      "layer": 16,
+      "accuracy_train": 0.9885877318116976,
+      "accuracy_test": 0.9090909090909091
+    },
+    {
+      "layer": 17,
+      "accuracy_train": 0.9971469329529244,
+      "accuracy_test": 0.9375
+    },
+    {
+      "layer": 18,
+      "accuracy_train": 0.9971469329529244,
+      "accuracy_test": 0.9602272727272727
+    },
+    {
+      "layer": 19,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9602272727272727
+    },
+    {
+      "layer": 20,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9715909090909091
+    },
+    {
+      "layer": 21,
+      "accuracy_train": 1.0,
+      "accuracy_test": 0.9659090909090909
+    }
+  ]
+}
