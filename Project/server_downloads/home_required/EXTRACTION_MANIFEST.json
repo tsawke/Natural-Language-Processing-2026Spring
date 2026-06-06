@@ -1,0 +1,18 @@
+[
+  {
+    "original": "outputs/j1-nano-0.6B/emotion_probing_layers_[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]_locs_[3, 6, 7]_tokens_[-1].pt",
+    "extracted_as": "outputs/j1-nano-0.6B/emotion_probing.pt"
+  },
+  {
+    "original": "outputs/OLMo-1B-hf/emotion_probing_layers_[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]_locs_[3, 6, 7]_tokens_[-1].pt",
+    "extracted_as": "outputs/OLMo-1B-hf/emotion_probing.pt"
+  },
+  {
+    "original": "outputs/qwen2.5/emotion_probing_layers_[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]_locs_[3, 6, 7]_tokens_[-1].pt",
+    "extracted_as": "outputs/qwen2.5/emotion_probing.pt"
+  },
+  {
+    "original": "outputs/Qwen3-0.6B/emotion_probing_layers_[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]_locs_[3, 6, 7]_tokens_[-1].pt",
+    "extracted_as": "outputs/Qwen3-0.6B/emotion_probing.pt"
+  }
+]

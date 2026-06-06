@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+from pathlib import Path
 
 import tiktoken
 import torch
@@ -36,7 +37,7 @@ def load_model(model_path):
 
     model.load_state_dict(
         torch.load(
-            "gpt2-medium355M-sft.pth",
+            model_path,
             map_location=torch.device("cpu"),
             weights_only=True,
         )
@@ -47,7 +48,7 @@ def load_model(model_path):
 
 
 def load_data(file_path):
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -58,6 +59,15 @@ def format_input(entry):
         f"\n\n### Instruction:\n{entry['instruction']}"
     )
     return instruction_text
+
+
+def clean_response(text):
+    text = text.replace("### Response:", "").strip()
+    stop_markers = ["### Instruction:", "### Input:", "<|endoftext|>"]
+    for marker in stop_markers:
+        if marker in text:
+            text = text.split(marker, 1)[0].strip()
+    return text
 
 
 def main(args):
@@ -79,9 +89,9 @@ def main(args):
     tokenizer = tiktoken.get_encoding("gpt2")
 
     # Generate responses
-    model = load_model(args.model)  # gpt2-medium355M-sft.pth
+    model = load_model(args.model)
     model.to(device)
-    model_name = os.path.basename(args.model)  # gpt2-medium355M-sft
+    model_name = args.generator_name or Path(args.model).stem
 
     outputs = []
     for entry in tqdm.tqdm(data):
@@ -90,24 +100,24 @@ def main(args):
         token_ids = generate_with_kv_cache(
             model=model,
             idx=text_to_token_ids(input_text, tokenizer).to(device),
-            max_new_tokens=256,
+            max_new_tokens=args.max_new_tokens,
             context_size=BASE_CONFIG["context_length"],
+            temperature=args.temperature,
+            top_k=args.top_k,
             eos_id=50256,
         )
         generated_text = token_ids_to_text(token_ids, tokenizer)
-        response_text = (
-            generated_text[len(input_text) :].replace("### Response:", "").strip()
-        )
+        response_text = clean_response(generated_text[len(input_text) :])
         outputs.append(
             {
-                "dataset": entry["dataset"],
+                "dataset": entry.get("dataset", "alpaca_eval"),
                 "instruction": entry["instruction"],
                 "output": response_text,
                 "generator": model_name,
             }
         )
-    with open(args.output, "w") as f:
-        json.dump(outputs, f, indent=2)
+    with open(args.output, "w", encoding="utf-8") as f:
+        json.dump(outputs, f, indent=2, ensure_ascii=False)
 
 
 if __name__ == "__main__":
@@ -125,6 +135,10 @@ if __name__ == "__main__":
         help="Path to the model checkpoint",
         default="gpt2-medium355M-sft.pth",
     )
+    parser.add_argument("--generator_name", type=str, default="")
+    parser.add_argument("--max_new_tokens", type=int, default=256)
+    parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--top_k", type=int, default=None)
 
     args = parser.parse_args()
     main(args)

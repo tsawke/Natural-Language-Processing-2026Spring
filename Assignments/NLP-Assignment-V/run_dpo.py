@@ -77,7 +77,9 @@ class PreferenceDataset(Dataset):
             )
 
     def __getitem__(self, index):
-        return self.encoded_texts[index]
+        item = self.encoded_texts[index].copy()
+        item["index"] = index
+        return item
 
     def __len__(self):
         return len(self.data)
@@ -96,6 +98,7 @@ def custom_collate_fn(
         "rejected": [],
         "rejected_mask": [],
         "chosen_mask": [],
+        "indices": [],
     }
 
     max_length_common = 0
@@ -105,6 +108,7 @@ def custom_collate_fn(
             max_length_common = max(max_length_common, current_max)
 
     for item in batch:
+        batch_data["indices"].append(item["index"])
         prompt = torch.tensor(item["prompt"], dtype=torch.long)
         batch_data["prompt"].append(prompt)
 
@@ -125,6 +129,7 @@ def custom_collate_fn(
         if allowed_max_length is not None:
             tensor_stack = tensor_stack[:, :allowed_max_length]
         batch_data[key] = tensor_stack.to(device)
+    batch_data["indices"] = torch.tensor(batch_data["indices"], dtype=torch.long)
 
     return batch_data
 
@@ -258,6 +263,35 @@ def compute_dpo_loss_batch(batch, policy_model, reference_model, beta):
     return loss, chosen_rewards, rejected_rewards
 
 
+def compute_dpo_loss_batch_with_reference_logprobs(
+    batch, policy_model, reference_logprobs, beta
+):
+    policy_chosen_log_probas = compute_logprobs(
+        logits=policy_model(batch["chosen"]),
+        labels=batch["chosen"],
+        selection_mask=batch["chosen_mask"],
+    )
+    policy_rejected_log_probas = compute_logprobs(
+        logits=policy_model(batch["rejected"]),
+        labels=batch["rejected"],
+        selection_mask=batch["rejected_mask"],
+    )
+
+    indices = batch["indices"]
+    device = policy_chosen_log_probas.device
+    ref_chosen_log_probas = reference_logprobs["chosen"][indices].to(device)
+    ref_rejected_log_probas = reference_logprobs["rejected"][indices].to(device)
+
+    loss, chosen_rewards, rejected_rewards = compute_dpo_loss(
+        model_chosen_logprobs=policy_chosen_log_probas,
+        model_rejected_logprobs=policy_rejected_log_probas,
+        reference_chosen_logprobs=ref_chosen_log_probas,
+        reference_rejected_logprobs=ref_rejected_log_probas,
+        beta=beta,
+    )
+    return loss, chosen_rewards, rejected_rewards
+
+
 #####################################
 # Training
 #####################################
@@ -279,9 +313,11 @@ def evaluate_dpo_loss_loader(
     device,
     use_amp=False,
     amp_dtype="fp16",
+    reference_logprobs=None,
 ):
     policy_model.eval()
-    reference_model.eval()
+    if reference_model is not None:
+        reference_model.eval()
 
     total_loss = 0.0
     total_chosen_rewards = 0.0
@@ -296,9 +332,16 @@ def evaluate_dpo_loss_loader(
             if batch_idx >= num_batches:
                 break
             with get_autocast_context(device, use_amp, amp_dtype):
-                loss, chosen_rewards, rejected_rewards = compute_dpo_loss_batch(
-                    batch, policy_model, reference_model, beta
-                )
+                if reference_logprobs is None:
+                    loss, chosen_rewards, rejected_rewards = compute_dpo_loss_batch(
+                        batch, policy_model, reference_model, beta
+                    )
+                else:
+                    loss, chosen_rewards, rejected_rewards = (
+                        compute_dpo_loss_batch_with_reference_logprobs(
+                            batch, policy_model, reference_logprobs, beta
+                        )
+                    )
             total_loss += loss.item()
             total_chosen_rewards += chosen_rewards.item()
             total_rejected_rewards += rejected_rewards.item()
@@ -326,6 +369,10 @@ def train_model_dpo_simple(
     grad_accum_steps=1,
     use_amp=False,
     amp_dtype="fp16",
+    train_reference_logprobs=None,
+    val_reference_logprobs=None,
+    checkpoint_path=None,
+    checkpoint_freq=0,
 ):
     tracking = {
         "train_losses": [],
@@ -341,9 +388,12 @@ def train_model_dpo_simple(
     }
     tokens_seen, global_step = 0, -1
 
-    reference_model.eval()
-    for param in reference_model.parameters():
-        param.requires_grad = False
+    if reference_model is not None:
+        reference_model.eval()
+        for param in reference_model.parameters():
+            param.requires_grad = False
+    elif train_reference_logprobs is None or val_reference_logprobs is None:
+        raise ValueError("A reference model or precomputed reference logprobs are required.")
 
     scaler = torch.amp.GradScaler(
         "cuda", enabled=use_amp and device.type == "cuda" and amp_dtype == "fp16"
@@ -358,9 +408,16 @@ def train_model_dpo_simple(
             tokens_seen += batch["chosen"].numel() + batch["rejected"].numel()
 
             with get_autocast_context(device, use_amp, amp_dtype):
-                loss, chosen_rewards, rejected_rewards = compute_dpo_loss_batch(
-                    batch, policy_model, reference_model, beta
-                )
+                if train_reference_logprobs is None:
+                    loss, chosen_rewards, rejected_rewards = compute_dpo_loss_batch(
+                        batch, policy_model, reference_model, beta
+                    )
+                else:
+                    loss, chosen_rewards, rejected_rewards = (
+                        compute_dpo_loss_batch_with_reference_logprobs(
+                            batch, policy_model, train_reference_logprobs, beta
+                        )
+                    )
                 scaled_loss = loss / grad_accum_steps
 
             scaler.scale(scaled_loss).backward()
@@ -384,6 +441,7 @@ def train_model_dpo_simple(
                     device,
                     use_amp,
                     amp_dtype,
+                    train_reference_logprobs,
                 )
                 val_loss, val_chosen, val_rejected = evaluate_dpo_loss_loader(
                     val_loader,
@@ -394,6 +452,7 @@ def train_model_dpo_simple(
                     device,
                     use_amp,
                     amp_dtype,
+                    val_reference_logprobs,
                 )
 
                 train_margin = train_chosen - train_rejected
@@ -415,6 +474,14 @@ def train_model_dpo_simple(
                     f"train loss {train_loss:.4f}, val loss {val_loss:.4f}, "
                     f"train margin {train_margin:.4f}, val margin {val_margin:.4f}"
                 )
+                if checkpoint_path and (
+                    checkpoint_freq <= 0
+                    or (global_step + 1) % checkpoint_freq == 0
+                    or is_last_batch
+                ):
+                    torch.save(policy_model.state_dict(), checkpoint_path)
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
 
     return tracking
 
@@ -451,24 +518,58 @@ def build_model_config(model_size):
     return base_config
 
 
-def load_dpo_models(model_config, checkpoint_path, device):
+def load_model_from_checkpoint(model_config, checkpoint_path, device):
     state_dict = torch.load(
         checkpoint_path, map_location=torch.device("cpu"), weights_only=True
     )
 
-    policy_model = GPTModel(model_config)
-    policy_model.load_state_dict(state_dict)
-    policy_model.to(device)
+    model = GPTModel(model_config)
+    model.load_state_dict(state_dict)
+    model.to(device)
+    del state_dict
+    return model
 
-    reference_model = GPTModel(model_config)
-    reference_model.load_state_dict(state_dict)
-    reference_model.to(device)
+
+def load_dpo_models(model_config, checkpoint_path, device):
+    policy_model = load_model_from_checkpoint(model_config, checkpoint_path, device)
+    reference_model = load_model_from_checkpoint(model_config, checkpoint_path, device)
+
     reference_model.eval()
     for param in reference_model.parameters():
         param.requires_grad = False
 
-    del state_dict
     return policy_model, reference_model
+
+
+def precompute_reference_logprobs(
+    data_loader,
+    reference_model,
+    device,
+    use_amp=False,
+    amp_dtype="fp16",
+):
+    reference_model.eval()
+    chosen_logprobs = torch.empty(len(data_loader.dataset), dtype=torch.float32)
+    rejected_logprobs = torch.empty(len(data_loader.dataset), dtype=torch.float32)
+
+    with torch.no_grad():
+        for batch in data_loader:
+            indices = batch["indices"]
+            with get_autocast_context(device, use_amp, amp_dtype):
+                ref_chosen = compute_logprobs(
+                    logits=reference_model(batch["chosen"]),
+                    labels=batch["chosen"],
+                    selection_mask=batch["chosen_mask"],
+                )
+                ref_rejected = compute_logprobs(
+                    logits=reference_model(batch["rejected"]),
+                    labels=batch["rejected"],
+                    selection_mask=batch["rejected_mask"],
+                )
+            chosen_logprobs[indices] = ref_chosen.detach().float().cpu()
+            rejected_logprobs[indices] = ref_rejected.detach().float().cpu()
+
+    return {"chosen": chosen_logprobs, "rejected": rejected_logprobs}
 
 
 def parse_args():
@@ -497,6 +598,14 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--amp", type=int, choices=[0, 1], default=1)
     parser.add_argument("--amp_dtype", type=str, choices=["fp16", "bf16"], default="fp16")
+    parser.add_argument(
+        "--precompute_reference",
+        type=int,
+        choices=[0, 1],
+        default=1,
+        help="Precompute frozen reference logprobs to reduce training memory.",
+    )
+    parser.add_argument("--checkpoint_freq", type=int, default=80)
     return parser.parse_args()
 
 
@@ -556,11 +665,39 @@ if __name__ == "__main__":
 
     # Load policy and reference models
     ### START YOUR CODE ###
-    policy_model, reference_model = load_dpo_models(
-        BASE_CONFIG, args.model_path, device
-    )
+    train_reference_logprobs = None
+    val_reference_logprobs = None
+    if args.precompute_reference:
+        reference_model = load_model_from_checkpoint(BASE_CONFIG, args.model_path, device)
+        reference_model.eval()
+        for param in reference_model.parameters():
+            param.requires_grad = False
+        print("Precomputing frozen reference logprobs...")
+        train_reference_logprobs = precompute_reference_logprobs(
+            train_loader,
+            reference_model,
+            device,
+            use_amp=bool(args.amp),
+            amp_dtype=args.amp_dtype,
+        )
+        val_reference_logprobs = precompute_reference_logprobs(
+            val_loader,
+            reference_model,
+            device,
+            use_amp=bool(args.amp),
+            amp_dtype=args.amp_dtype,
+        )
+        del reference_model
+        reference_model = None
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        policy_model = load_model_from_checkpoint(BASE_CONFIG, args.model_path, device)
+    else:
+        policy_model, reference_model = load_dpo_models(
+            BASE_CONFIG, args.model_path, device
+        )
     ### END YOUR CODE ###
-    print("Pretrained policy and reference models loaded.")
+    print("Pretrained policy/reference state loaded.")
 
     # Training
     start_time = time.time()
@@ -572,6 +709,7 @@ if __name__ == "__main__":
     num_epochs = args.num_epochs
 
     ### START YOUR CODE ###
+    latest_checkpoint_path = output_dir / "gpt2-medium355M-dpo.latest.pth"
     tracking = train_model_dpo_simple(
         policy_model=policy_model,
         reference_model=reference_model,
@@ -587,6 +725,10 @@ if __name__ == "__main__":
         grad_accum_steps=args.grad_accum_steps,
         use_amp=bool(args.amp),
         amp_dtype=args.amp_dtype,
+        train_reference_logprobs=train_reference_logprobs,
+        val_reference_logprobs=val_reference_logprobs,
+        checkpoint_path=latest_checkpoint_path,
+        checkpoint_freq=args.checkpoint_freq,
     )
     ### END YOUR CODE ###
 
@@ -648,6 +790,9 @@ if __name__ == "__main__":
         "seed": args.seed,
         "amp": bool(args.amp),
         "amp_dtype": args.amp_dtype,
+        "precompute_reference": bool(args.precompute_reference),
+        "latest_checkpoint_path": str(latest_checkpoint_path),
+        "checkpoint_freq": args.checkpoint_freq,
         "execution_time_minutes": execution_time_minutes,
         "model_save_path": str(model_save_path),
         "loss_plot_path": str(loss_plot_path),

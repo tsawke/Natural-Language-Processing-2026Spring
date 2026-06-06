@@ -1,0 +1,23 @@
+.idea/
+*.npy
+*.npz
+*.torch
+*.pth
+*.pkl
+*.pt
+*.png
+!figs/intro fig.png
+*.jpg
+*.jpeg
+*.gif
+logs/*
+*.pyc
+data/*/
+myenv/
+model/
+outputs/
+output/*
+__pycache__/
+outputs/*/filtered_train_data.csv
+figs/*.pdf
+*.pdf

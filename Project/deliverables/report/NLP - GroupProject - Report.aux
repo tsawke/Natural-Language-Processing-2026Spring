@@ -1,0 +1,45 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{tak2025mechanistic}
+\citation{tak2025mechanistic}
+\citation{troiano2023dimensional}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Dataset}{1}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Filtered linear probing}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Error-sample probing}{2}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Models and implementation}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Filtered Probes and Correct-Subset Convergence}{2}{section.4}\protected@file@percent }
+\citation{tak2025mechanistic}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Overview of the reproduction and extension pipeline.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:pipeline}{{1}{3}{Overview of the reproduction and extension pipeline}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Filtered probes across small LLMs. Bars show best filtered probe accuracy; orange points show direct emotion accuracy before filtering. High filtered probe accuracy should therefore be interpreted together with pre-filter task accuracy.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:linear}{{1}{3}{Filtered probes across small LLMs. Bars show best filtered probe accuracy; orange points show direct emotion accuracy before filtering. High filtered probe accuracy should therefore be interpreted together with pre-filter task accuracy}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Primary filtered linear-probe results.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:linear}{{2}{4}{Primary filtered linear-probe results}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Correct-sample convergence in layer-wise probes. The filtered-probe heatmap is the current-case hidden-state analogue of Tak et al.'s Figure~2: probe accuracy rises and saturates around mid-to-upper layers. MHSA and FFN probe sites are not shown because our reproduction stores hidden-state probes only.}}{4}{figure.2}\protected@file@percent }
+\newlabel{fig:paper-style-probe}{{2}{4}{Correct-sample convergence in layer-wise probes. The filtered-probe heatmap is the current-case hidden-state analogue of Tak et al.'s Figure~2: probe accuracy rises and saturates around mid-to-upper layers. MHSA and FFN probe sites are not shown because our reproduction stores hidden-state probes only}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Wrong-Sample Divergence}{4}{section.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces All linear-probe confusion matrices. Pre-filter confusions are model-specific: Qwen is near-diagonal, while TinyLlama tends toward trust, Pythia toward anger, and InternLM toward joy.}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:confusions}{{3}{5}{All linear-probe confusion matrices. Pre-filter confusions are model-specific: Qwen is near-diagonal, while TinyLlama tends toward trust, Pythia toward anger, and InternLM toward joy}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{5}{section.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Wrong-sample divergence. On wrong examples, hidden states align more strongly with the model's mistaken prediction than with the human gold label.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:error}{{4}{6}{Wrong-sample divergence. On wrong examples, hidden states align more strongly with the model's mistaken prediction than with the human gold label}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Aggregate error-probe report over the 10 completed models. The dashboard combines the wrong-label versus gold-label probe comparison, model confidence on correct and wrong examples, wrong-sample decodability across relative depth, and transfer of correct-trained probes to wrong samples. It visualizes the same divergence pattern summarized in the slides.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:error-aggregate}{{5}{6}{Aggregate error-probe report over the 10 completed models. The dashboard combines the wrong-label versus gold-label probe comparison, model confidence on correct and wrong examples, wrong-sample decodability across relative depth, and transfer of correct-trained probes to wrong samples. It visualizes the same divergence pattern summarized in the slides}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Wrong-sample probe results. ``L'' denotes the layer where each probe reaches its best held-out accuracy.}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:error}{{3}{7}{Wrong-sample probe results. ``L'' denotes the layer where each probe reaches its best held-out accuracy}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Transfer-probe proxy heatmaps. This is not a causal activation-patching result; it checks whether probes trained on correct examples transfer to wrong examples. Weak gold-label transfer and stronger model-label alignment confirm the correct/wrong bifurcation pattern.}}{7}{figure.6}\protected@file@percent }
+\newlabel{fig:transfer-proxy}{{6}{7}{Transfer-probe proxy heatmaps. This is not a causal activation-patching result; it checks whether probes trained on correct examples transfer to wrong examples. Weak gold-label transfer and stronger model-label alignment confirm the correct/wrong bifurcation pattern}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations and Future Work}{7}{section.7}\protected@file@percent }
+\citation{tak2025mechanistic}
+\bibstyle{colm2026_conference}
+\bibdata{references}
+\bibcite{tak2025mechanistic}{{1}{2025}{{Tak et~al.}}{{Tak, Banayeeanzade, Bolourani, Kian, Jia, and Gratch}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Illustrative per-layer \texttt  {error\_probe\_report} for Qwen2.5-0.5B. On wrong samples, the gold-label probe peaks at layer 15, while the model-prediction probe peaks later at layer 23 and reaches much higher accuracy.}}{8}{figure.7}\protected@file@percent }
+\newlabel{fig:error-layer}{{7}{8}{Illustrative per-layer \texttt {error\_probe\_report} for Qwen2.5-0.5B. On wrong samples, the gold-label probe peaks at layer 15, while the model-prediction probe peaks later at layer 23 and reaches much higher accuracy}{figure.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{8}{section.8}\protected@file@percent }
+\bibcite{troiano2023dimensional}{{2}{2023}{{Troiano et~al.}}{{Troiano, Oberl{\"a}nder, and Klinger}}}
+\gdef \@abspage@last{9}

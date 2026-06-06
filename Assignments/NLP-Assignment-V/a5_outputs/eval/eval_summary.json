@@ -1,0 +1,13 @@
+{
+  "model": "gpt2-medium355M-dpo",
+  "reference_outputs": "original_files/reference_outputs.json",
+  "win_rate": 74.98873848312923,
+  "discrete_win_rate": 75.21739130434783,
+  "length_controlled_winrate": 77.87411225941227,
+  "standard_error": 1.4125695598582544,
+  "n_wins": 603,
+  "n_wins_base": 197,
+  "n_draws": 5,
+  "n_total": 805,
+  "avg_length": 123
+}

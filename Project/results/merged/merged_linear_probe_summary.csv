@@ -1,0 +1,14 @@
+model,environment,source_role,num_input_examples,num_filtered_examples,filter_accuracy,best_probe_accuracy,best_layer,best_loc,final_layer_accuracy,error_probe_model,wrong_gold_best_acc,wrong_model_pred_best_acc,error_probe_verdict,merge_note
+internlm2_5-1_8b-chat,local Windows,Local,6600,599,0.0907575757575757,0.975,18.0,,0.9666666666666668,,,,,
+TinyLlama-1.1B-Chat-v1.0,local Windows,Local,6600,877,0.1328787878787878,0.9715909090909092,20.0,,0.9659090909090908,TinyLlama-1.1B-Chat-v1.0-error,0.5683553088133241,0.9041468388851122,wrong_hidden_states_align_more_with_model_predictions,
+pythia-1b,local Windows,Local,6600,654,0.099090909090909,0.9618320610687024,15.0,,0.9618320610687024,pythia-1b-error,0.5120805369127517,0.9520319786808794,wrong_hidden_states_align_more_with_model_predictions,
+OLMo-2-0425-1B-Instruct,local Windows,Local,6600,2901,0.4395454545454546,0.9604130808950088,15.0,,0.9604130808950088,OLMo-2-0425-1B-error,0.4814814814814814,0.7896405919661733,wrong_hidden_states_align_more_with_model_predictions,
+Qwen3-0.6B,local Windows,Local,6600,2122,0.3215151515151515,0.9576470588235294,25.0,,0.9529411764705882,,,,,server diagnostic subset only
+Qwen3-4B-Instruct-2507,local Windows,Local,6600,3415,0.5174242424242425,0.9560761346998536,35.0,,0.9560761346998536,Qwen3-4B-2507-error,0.4330024813895781,0.7947103274559194,wrong_hidden_states_align_more_with_model_predictions,
+Qwen2.5-0.5B-Instruct,local Windows,Local + Server Check,6600,2332,0.3533333333333333,0.9550321199143468,21.0,,0.9507494646680942,Qwen2.5-0.5B-error,0.4685185185185185,0.8331797235023042,wrong_hidden_states_align_more_with_model_predictions,"server qwen2.5 consistency check: filter 35.5%, best probe 95.1%"
+Qwen2.5-1.5B-Instruct,local Windows,Local,6600,3240,0.4909090909090909,0.9537037037037036,26.0,,0.949074074074074,Qwen2.5-1.5B-error,0.4285714285714285,0.8070374574347332,wrong_hidden_states_align_more_with_model_predictions,
+SmolLM2-1.7B-Instruct,local Windows,Local,6600,3183,0.4822727272727273,0.9481946624803768,19.0,,0.9419152276295132,SmolLM2-1.7B-error,0.4070588235294117,0.7331081081081081,wrong_hidden_states_align_more_with_model_predictions,
+Qwen2.5-3B-Instruct,local Windows,Local,6600,3415,0.5174242424242425,0.9472913616398244,33.0,,0.944363103953148,Qwen2.5-3B-error,0.4120603015075377,0.7686567164179104,wrong_hidden_states_align_more_with_model_predictions,
+Qwen3-1.7B,local Windows,Local,6600,2677,0.4056060606060606,0.9085820895522388,27.0,,0.9085820895522388,,,,,
+OLMo-1B-hf,server cluster,Server,6600,1355,0.2053030282258987,0.9077490568161012,14.0,7.0,0.9040590524673462,,,,,server full-data run; local full error-probe was unstable
+DeepSeek-R1-Distill-Qwen-1.5B,local Windows,Local,6600,2002,0.3033333333333333,0.9077306733167082,24.0,,0.8902743142144638,DeepSeek-R1-Distill-Qwen-1.5B-error,0.4277108433734939,0.6694987255734919,wrong_hidden_states_align_more_with_model_predictions,

@@ -1,0 +1,9 @@
+source,model,num_input_examples,num_filtered_examples,filter_accuracy,best_test_accuracy,best_layer,best_loc,final_layer_test_accuracy,final_layer,final_loc,num_classes_after_filter,class_counts_json
+home_required,j1-nano-0.6B,48,32,0.8125,,,,,,,1,"{""anger"": 32}"
+home_required,OLMo-1B-hf,6600,1355,0.2053030282258987,0.9077490568161012,14.0,7.0,0.9040590524673462,15.0,7.0,10,"{""anger"": 507, ""disgust"": 67, ""fear"": 263, ""guilt"": 8, ""joy"": 157, ""pride"": 11, ""relief"": 3, ""sadness"": 117, ""shame"": 1, ""surprise"": 221}"
+home_required,qwen2.5,6600,2346,0.355454534292221,0.9510638117790222,23.0,7.0,0.9510638117790222,23.0,7.0,13,"{""anger"": 489, ""boredom"": 232, ""disgust"": 116, ""fear"": 226, ""guilt"": 5, ""joy"": 185, ""neutral"": 13, ""pride"": 366, ""relief"": 301, ""sadness"": 274, ""shame"": 3, ""surprise"": 126, ""trust"": 10}"
+home_required,Qwen3-0.6B,200,60,0.3000000119209289,,,,,,,8,"{""anger"": 16, ""fear"": 15, ""joy"": 4, ""pride"": 7, ""relief"": 5, ""sadness"": 6, ""surprise"": 5, ""trust"": 2}"
+a5copy_required,j1-nano-0.6B,48,32,0.8125,,,,,,,1,"{""anger"": 32}"
+a5copy_required,OLMo-1B-hf,48,48,0.1041666641831398,0.1000000014901161,0.0,3.0,0.1000000014901161,15.0,3.0,13,"{""anger"": 2, ""boredom"": 6, ""disgust"": 3, ""fear"": 6, ""guilt"": 2, ""joy"": 3, ""neutral"": 5, ""pride"": 4, ""relief"": 2, ""sadness"": 2, ""shame"": 6, ""surprise"": 2, ""trust"": 5}"
+a5copy_required,qwen2.5,200,71,0.3549999892711639,,,,,,,10,"{""anger"": 19, ""boredom"": 8, ""disgust"": 3, ""fear"": 9, ""joy"": 3, ""pride"": 6, ""relief"": 9, ""sadness"": 9, ""surprise"": 4, ""trust"": 1}"
+a5copy_required,Qwen3-0.6B,200,60,0.3000000119209289,,,,,,,8,"{""anger"": 16, ""fear"": 15, ""joy"": 4, ""pride"": 7, ""relief"": 5, ""sadness"": 6, ""surprise"": 5, ""trust"": 2}"

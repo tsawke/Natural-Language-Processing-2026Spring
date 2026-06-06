@@ -1,0 +1,28 @@
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Tak et~al.(2025)Tak, Banayeeanzade, Bolourani, Kian, Jia, and
+  Gratch]{tak2025mechanistic}
+Ala~N. Tak, Amin Banayeeanzade, Anahita Bolourani, Mina Kian, Robin Jia, and
+  Jonathan Gratch.
+\newblock Mechanistic interpretability of emotion inference in large language
+  models.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2025}, pp.\  13090--13120, 2025.
+\newblock URL \url{https://aclanthology.org/2025.findings-acl.679/}.
+
+\bibitem[Troiano et~al.(2023)Troiano, Oberl{\"a}nder, and
+  Klinger]{troiano2023dimensional}
+Enrica Troiano, Laura Oberl{\"a}nder, and Roman Klinger.
+\newblock Dimensional modeling of emotions in text with appraisal theories:
+  Corpus creation, annotation reliability, and prediction.
+\newblock \emph{Computational Linguistics}, 49\penalty0 (1):\penalty0 1--72,
+  2023.
+\newblock \doi{10.1162/coli_a_00461}.
+\newblock URL \url{https://aclanthology.org/2023.cl-1.1/}.
+
+\end{thebibliography}
