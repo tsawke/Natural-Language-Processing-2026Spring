@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(python -c \"import json; nb=json.load\\(open\\(''lab3_w2v.ipynb''\\)\\); print\\(f''Total cells: {len\\(nb[\"\"cells\"\"]\\)}''\\); [print\\(f''Cell {i}: {c[\"\"cell_type\"\"]}''\\) for i,c in enumerate\\(nb[''cells'']\\)]\")"
-    ]
-  }
-}

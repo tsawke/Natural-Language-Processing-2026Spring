@@ -1,6 +1,0 @@
-default:
-  - api_key: "YOUR_API_KEY"
-    base_url: "http://example.invalid:9810/v1"
-
-judge-qwen:
-  - "default"
