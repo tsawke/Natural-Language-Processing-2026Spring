@@ -5,8 +5,8 @@ experiment outputs.
 
 ## Layout
 
-- `report/`: final Markdown report, LaTeX source, and compiled PDF.
-- `slides/`: Beamer source and compiled PDF for the 5-minute presentation.
+- `report/`: anonymized Markdown report and LaTeX source.
+- `slides/`: anonymized Beamer source for the 5-minute presentation.
 - `figures/`: figures used by the report and slides.
   - `paper_style_current_case_probe_heatmaps.*`: current-case analogue of the
     paper's layer-wise probe heatmap for hidden-state probes.

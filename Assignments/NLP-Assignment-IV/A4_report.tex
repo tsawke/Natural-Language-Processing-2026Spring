@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue
+}
+
+\title{CS310 NLP Assignment 4 Report}
+\author{Anonymous \\ Student ID: REDACTED}
+\date{2026.05.06}
+
+\begin{document}
+\maketitle
+
+\section{SFT for GPT-2 355M}
+
+This report summarizes supervised fine-tuning (SFT) experiments for GPT-2 355M on the provided instruction-following dataset.
+
+\section{Experimental Setup}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Item & Setting \\
+\midrule
+Dataset & \texttt{instruction-data.json} \\
+Pretrained model & \texttt{gpt2-355M.pth} \\
+Model config & GPT-2 355M, \texttt{emb\_dim=1024}, \texttt{n\_layers=24}, \texttt{n\_heads=16} \\
+Split & 85\% train, 10\% test, 5\% validation \\
+Train / test / validation size & 935 / 110 / 55 \\
+Batch size & 8 \\
+Learning rate & \texttt{5e-5} \\
+Weight decay & \texttt{0.1} \\
+Decoding & Greedy decoding \\
+Judge model & \texttt{gpt-oss:20b} via local Ollama \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The generated response JSON files contain 110 test entries. Each entry has the required keys: \texttt{instruction}, \texttt{input}, \texttt{output}, and \texttt{model\_response}.
+
+\section{Requirement 1: SFT Training Script}
+
+The completed training script is \texttt{run\_sft.py}. It loads the pretrained GPT-2 355M weights by instantiating \texttt{GPTModel} and calling \texttt{model.load\_state\_dict(torch.load(args.model\_path, map\_location=device))}.
+
+The script implements the required components: \texttt{format\_input}, \texttt{InstructionDataset}, \texttt{custom\_collate\_fn}, \texttt{init\_data\_loaders}, \texttt{train\_model}, and \texttt{generate}.
+
+\section{Requirement 2: Mask Instruction and Input Tokens}
+
+The masking condition is controlled by \texttt{--mask\_instructions 1}. The implementation includes \texttt{InstructionDatasetMask}, \texttt{self.instruction\_lengths}, \texttt{custom\_collate\_fn\_mask}, and \texttt{ignore\_index=-100} for instruction/input target positions.
+
+The masking run is the best-performing run and is used as the successful SFT run in this report.
+
+\section{Training and Validation Loss Curves}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{a4_outputs/mask/loss_mask.png}
+\caption{Training and validation loss curves for the masking condition.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+\toprule
+Metric & Value \\
+\midrule
+\texttt{mask\_instructions} & \texttt{1} \\
+Epochs & 5 \\
+Train losses & [0.7958, 0.3371, 0.1663, 0.1020, 0.0628] \\
+Validation losses & [0.6652, 0.6598, 0.7876, 0.7648, 0.7859] \\
+Final saved model & \texttt{a4\_outputs/mask/sft\_model\_mask.pth} \\
+Responses & \texttt{a4\_outputs/mask/responses\_mask.json} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Requirement 3: LLM-as-a-Judge Evaluation}
+
+The responses were evaluated using \texttt{ollama\_evaluate\_v2.py} with a local Ollama server:
+
+\begin{verbatim}
+python ollama_evaluate_v2.py --file_path responses.json --url 127.0.0.1 --port 11434
+\end{verbatim}
+
+The evaluation uses deterministic judge settings: \texttt{seed=123} and \texttt{temperature=0}.
+
+\subsection{Non-Masking Condition}
+
+\begin{verbatim}
+python ollama_evaluate_v2.py --file_path a4_outputs/nonmask/responses_nonmask.json --url 127.0.0.1 --port 11434
+
+Ollama running locally: True
+Number of scores: 110 of 110
+Average score: 2.40
+\end{verbatim}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{report_assets/judge_nonmask_terminal.png}
+\caption{Local Ollama judge output for the non-masking condition.}
+\end{figure}
+
+\subsection{Masking Condition}
+
+\begin{verbatim}
+python ollama_evaluate_v2.py --file_path a4_outputs/mask/responses_mask.json --url 127.0.0.1 --port 11434
+
+Ollama running locally: True
+Number of scores: 110 of 110
+Average score: 2.52
+\end{verbatim}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{report_assets/judge_mask_terminal.png}
+\caption{Local Ollama judge output for the masking condition.}
+\end{figure}
+
+\section{Results}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Condition & Test samples & Average judge score \\
+\midrule
+Non-masking & 110 & 2.40 \\
+Masking instruction/input tokens & 110 & 2.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The masking condition achieves the expected score above 2.5 and performs better than the non-masking baseline. This is consistent with the purpose of masking instruction/input tokens: the model is optimized more directly on the response part rather than spending loss budget on reproducing the prompt.
+
+\section{Submitted Files}
+
+The submission package includes \texttt{run\_sft.py}, \texttt{responses.json}, \texttt{A4\_report.pdf}, response JSON files for both conditions, loss plots, judge outputs, training summaries, \texttt{utils.py}, \texttt{ollama\_evaluate\_v2.py}, and \texttt{caddy-cert.pem}.
+
+\end{document}

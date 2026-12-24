@@ -1,0 +1,239 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\graphicspath{{figures/}{../figures/}}
+
+\definecolor{GoodGreen}{RGB}{22,163,74}
+\definecolor{WarnOrange}{RGB}{217,119,6}
+\definecolor{DeepBlue}{RGB}{30,64,175}
+\definecolor{SoftGray}{RGB}{71,85,105}
+\definecolor{LineGray}{RGB}{209,213,219}
+\definecolor{SoftBlue}{RGB}{234,242,255}
+\definecolor{SoftGreen}{RGB}{232,247,242}
+\definecolor{SoftAmber}{RGB}{255,244,223}
+
+\colorlet{accent}{DeepBlue}
+\colorlet{accent2}{GoodGreen}
+\colorlet{warn}{WarnOrange}
+\colorlet{muted}{SoftGray}
+\colorlet{linegray}{LineGray}
+\colorlet{softblue}{SoftBlue}
+\colorlet{softgreen}{SoftGreen}
+\colorlet{softamber}{SoftAmber}
+
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{alerted text}{fg=WarnOrange}
+\setbeamercolor{block title alerted}{fg=white,bg=WarnOrange}
+\setbeamercolor{block body alerted}{fg=black,bg=WarnOrange!8}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\newcommand{\kicker}[1]{\vspace{-0.15cm}{\small\textcolor{DeepBlue}{\bfseries #1}}\vspace{0.1cm}}
+\newcommand{\claim}[1]{{\large\bfseries #1}\par\vspace{0.25cm}}
+\newcommand{\support}[1]{{\small\textcolor{SoftGray}{#1}}}
+\newcommand{\metric}[2]{\begin{tabular}{@{}c@{}}{\large\bfseries\textcolor{DeepBlue}{#1}}\\[-0.15em]{\scriptsize\textcolor{SoftGray}{#2}}\end{tabular}}
+\newcommand{\tightitem}{\setlength\itemsep{0.28em}}
+
+\title[Emotion Probing]{Emotion Representation Probing in Small LLMs}
+\subtitle{Replication and Error-Sample Extension of Tak et al. (ACL Findings 2025)}
+\author{Member A \and Member B \and Member C}
+\date{May 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Background and Goal}
+\kicker{BACKGROUND}
+\support{Large language models (LLMs) achieve promising results in emotion prediction, yet small models underperform on the same task.}
+
+\vspace{0.3em}
+\kicker{GOAL}
+\claim{Explore where models process emotional stimuli, and whether small models fail across all or only middle layers.}
+\vspace{-0.15em}
+\support{\citet{tak2025mechanistic} study emotion inference on crowd-enVENT via linear probing and activation patching; strongest signals appear in middle layers.}
+
+\vspace{0.5em}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{block}{Target paper}
+      \small
+      \begin{itemize}\tightitem
+        \item Infer emotion labels via LLM prompting, keeping correct predictions.
+        \item Identify mid-layer emotion representations.
+        \item Validate with causal interventions.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \begin{alertblock}{Our extension}
+      \small
+      \begin{itemize}\tightitem
+        \item Reproduce linear probing on many smaller open models.
+        \item Probe wrong predictions: gold label vs.\ model's mistaken label.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Method: Linear Probing}
+\kicker{METHOD (\citet{tak2025mechanistic})}
+\claim{Probe whether emotion labels are linearly decodable from layer-wise hidden states after in-domain prediction.}
+\small
+\begin{enumerate}\setlength\itemsep{0.28em}
+  \item Prompt the LLM on crowd-enVENT vignettes to predict one of 13 emotion labels.
+  \item Keep examples where the model prediction matches the human label.
+  \item Extract \textbf{last-token} hidden states $h_i^{(\ell)}$ at each layer $\ell$.
+  \item Train layer-wise linear probes and report held-out accuracy:
+  \[
+    p(y \mid h_i^{(\ell)}) = \mathrm{softmax}(W_\ell h_i^{(\ell)} + b_\ell).
+  \]
+\end{enumerate}
+\vspace{0.2em}
+\support{Filtering focuses probing on representations \emph{conditional on} correct emotion inference, reducing subjective attribution noise.}
+\end{frame}
+
+\begin{frame}{Method: Filtered and Error-Sample Probes}
+\kicker{PROBING DESIGN}
+\claim{The filtered probe reproduces the paper; the wrong-sample probe tests what the filter hides.}
+\begin{center}
+\begin{tikzpicture}[node distance=0.58cm and 0.58cm, every node/.style={font=\scriptsize}, >=Latex]
+  \node[draw=linegray, fill=white, rounded corners=2pt, minimum width=1.75cm, minimum height=0.65cm] (data) {enVent text};
+  \node[draw=linegray, fill=softblue, rounded corners=2pt, right=of data, minimum width=1.85cm, minimum height=0.65cm] (model) {LLM output};
+  \node[draw=linegray, fill=softgreen, rounded corners=2pt, right=of model, minimum width=2.05cm, minimum height=0.65cm] (correct) {Correct subset};
+  \node[draw=linegray, fill=softamber, rounded corners=2pt, below=0.55cm of correct, minimum width=2.05cm, minimum height=0.65cm] (wrong) {Wrong subset};
+  \node[draw=linegray, fill=white, rounded corners=2pt, right=1.05cm of correct, minimum width=2.05cm, minimum height=0.65cm] (probe1) {Gold-label probe};
+  \node[draw=linegray, fill=white, rounded corners=2pt, right=1.05cm of wrong, minimum width=2.15cm, minimum height=0.65cm] (probe2) {Model-label probe};
+  \draw[->,thick,accent] (data) -- (model);
+  \draw[->,thick,accent] (model) -- (correct);
+  \draw[->,thick,accent] (model) |- (wrong);
+  \draw[->,thick,accent2] (correct) -- (probe1);
+  \draw[->,thick,warn] (wrong) -- (probe2);
+\end{tikzpicture}
+\end{center}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \small
+    \textbf{Filtered probe:} train linear classifiers on correctly predicted examples, following the paper.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \small
+    \textbf{Error probe:} on wrong examples, compare decodability of the human gold label vs. model's mistaken label.
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result 1: Key Model Outcomes}
+\kicker{MODEL COVERAGE}
+\claim{Many small open models show high filtered probe accuracy; interpret it together with filter accuracy.}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.60\textwidth}
+    \includegraphics[width=\linewidth]{merged_linear_probe_summary.png}
+  \end{column}
+  \begin{column}{0.36\textwidth}
+    \small
+    \begin{itemize}\tightitem
+      \item Qwen, OLMo, Pythia, TinyLlama, SmolLM2, DeepSeek, InternLM, MiniCPM.
+      \item Best probe accuracy usually above 90\%; high probe $\neq$ high filter acc.
+      \item Examples: \texttt{OLMo-1B-hf} 90.8\% probe; Qwen2.5 local/server 95.1\% / 95.5\%.
+    \end{itemize}
+    \vspace{0.2em}
+    {\scriptsize
+    \textcolor{DeepBlue}{\bfseries 13} primary linear-probe models\\[-0.05em]
+    \textcolor{DeepBlue}{\bfseries 10} completed error-probe models\\[-0.05em]
+    \textcolor{DeepBlue}{\bfseries 2} execution environments}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{Result 2: Mid-Layers and Pre-Filter Failures}
+\kicker{LAYER \& PREDICTION BEHAVIOR}
+\claim{Emotion signals consolidate in \textbf{mid-layers} \citep{tak2025mechanistic}; small models often fail before filtering, not uniformly across layers.}
+\vspace{-0.1cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{linear_probe_reproduction_dashboard.png}
+    \vspace{0.08em}
+    {\scriptsize Layer-wise probes (12 models): peaks in middle layers (Tak et al.\ Fig.~2). OLMo-2-0425-1B L15: 96.0\%.}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{linear_probe_confusion_matrices_all.png}
+    \vspace{0.08em}
+    {\scriptsize Pre-filter confusions: Qwen near-diagonal; TinyLlama$\rightarrow$trust, Pythia$\rightarrow$anger, InternLM$\rightarrow$joy.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Result 3: Wrong Answers Encode the Wrong Label}
+\kicker{ERROR EXTENSION}
+\claim{On wrong samples, hidden states align more with the model's mistaken prediction than the human label.}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.62\textwidth}
+    \includegraphics[width=\linewidth]{merged_error_probe_alignment.png}
+  \end{column}
+  \begin{column}{0.34\textwidth}
+    \small
+    \begin{itemize}\tightitem
+      \item Qwen2.5-0.5B: wrong-to-model 83.3\%, wrong-to-gold 46.9\%.
+      \item OLMo-2-1B: wrong-to-model 79.0\%, wrong-to-gold 48.1\%.
+      \item Pythia and TinyLlama show even stronger wrong-label alignment.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\vspace{0.2em}
+\support{Interpretation: many mistakes are internally committed wrong decisions, not simply absent emotion information.}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\kicker{CONCLUSION}
+\claim{The merged result supports the paper, while the extension clarifies its filtering limitation.}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{What holds}
+      \small
+      \begin{itemize}\tightitem
+        \item Correct emotion predictions are linearly decodable.
+        \item The result holds across many small local models.
+        \item Server runs validate and complement local results.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{alertblock}{What we add}
+      \small
+      \begin{itemize}\tightitem
+        \item Wrong predictions often encode the wrong label.
+        \item The original correct-only filter hides this behavior.
+        \item Next: causal interventions and Chinese emotion data.
+      \end{itemize}
+    \end{alertblock}
+  \end{column}
+\end{columns}
+\vfill
+\centering{\color{accent}\bfseries Thank you.}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{References}
+  \tiny
+  \bibliographystyle{colm2026_conference}
+  \bibliography{references}
+\end{frame}
+
+\end{document}
